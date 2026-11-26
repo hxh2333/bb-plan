@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3ed"><meta name="apple-mobile-web-app-capable" content="yes">
+  <title>BB Plan · 把今天过好</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="brand" href="./">bb<span>plan</span><small>BE BETTER PLAN</small></a><span id="save-status" role="status">记录保存在此浏览器</span></header>
+  <main>
+    <section class="intro"><div class="eyebrow">ONE DAY AT A TIME</div><h1>从今天，<br>更相信自己一点。</h1><p>留一点时间给自己，想清楚今天最值得做的事。</p></section>
+    <div class="layout">
+      <div class="daily">
+        <section class="card">
+          <div class="section-top"><h2>我的一天</h2><button id="today" class="text-button">回到今天</button></div>
+          <div class="date-row"><button id="previous" class="icon-button" aria-label="前一天">←</button><label class="date-label"><span id="date-heading"></span><input id="date" type="date" aria-label="选择记录日期"></label><button id="next" class="icon-button" aria-label="后一天">→</button></div>
+          <label class="field-title" for="focus">今天最重要的一件事</label><input id="focus" maxlength="200" placeholder="完成它，今天就很值得。">
+          <div class="progress-top"><span id="progress-label">给今天安排一点方向</span><span id="progress-number">0 / 0</span></div><div class="progress-track"><div id="progress"></div></div>
+          <ul id="tasks" class="tasks"></ul><button id="undo-delete" class="text-button" hidden>已移除任务 · 撤销</button><p id="empty" class="empty">今天还是一张白纸。<br>从一件具体、做得到的小事开始。</p>
+          <form id="task-form"><label class="sr-only" for="task-text">任务内容</label><input id="task-text" placeholder="今天准备做什么？" maxlength="200" required><div class="add-row"><label class="sr-only" for="category">目标分类</label><select id="category"><option value="科研">科研</option><option value="英语">英语</option><option value="身体">身体</option><option value="基础学习">基础学习</option><option value="出国准备">出国准备</option><option value="生活">生活</option></select><button class="primary" type="submit">＋ 添加任务</button></div></form>
+        </section>
+        <section class="card"><div class="section-top"><h2>照顾好自己</h2><span class="muted">可选记录</span></div><div class="metrics"><label>昨晚入睡<input id="bedtime" type="time"></label><label>今天起床<input id="wake" type="time"></label><label>体重 · 斤<input id="weight" type="number" min="1" max="1000" step="0.1" placeholder="如 180"></label><label>今天的精力<select id="energy"><option value="">选择感受</option><option>很疲惫</option><option>有点累</option><option>还不错</option><option>精力充沛</option></select></label></div></section>
+        <section class="card"><h2>给今天留句话</h2><label class="field-title" for="reflection">有什么进展，或者明天想调整什么？</label><textarea id="reflection" rows="4" maxlength="5000" placeholder="一点点进展，也值得被自己看见。"></textarea></section>
+      </div>
+      <aside>
+        <section class="goal-card"><div class="eyebrow">MY NORTH STAR</div><h2>走向更想要的生活</h2><p>照顾身体，积累实力。把想要的改变，落实在今天的小小行动里。</p><ol class="goals"><li><span>01</span><div><strong>身体与精力</strong><p>规律作息，合理饮食，持续运动，关注身体的感受。</p></div></li><li><span>02</span><div><strong>科研成果</strong><p>围绕自己的研究节奏，推进今天最重要的一步。</p></div></li><li><span>03</span><div><strong>基础知识</strong><p>围绕问题学习，补齐基础，巩固理解。</p></div></li><li><span>04</span><div><strong>出国读博</strong><p>探索适合自己的课题组，为未来创造机会。</p></div></li><li><span>05</span><div><strong>英语</strong><p>持续练习听说读写，积累交流与表达的信心。</p></div></li></ol></section>
+        <section class="card history"><div class="section-top"><h2>最近的脚印</h2><span id="days-count" class="muted"></span></div><div id="history"></div></section>
+        <section class="backup"><p>自动保存到当前设备的浏览器。手机和电脑各自保存；清理浏览器数据前，请先导出备份。</p><div><button id="export" class="text-button">导出备份 ↗</button><button id="import" class="text-button">导入备份</button><input id="import-file" type="file" accept="application/json,.json" hidden></div></section>
+      </aside>
+    </div>
+    <footer>不需要每天满分。让每一天，都留下一点自己的选择。</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
